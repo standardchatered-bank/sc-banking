@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Profil - STANDARD CHARTERED</title>
+  <link rel="shortcut icon" href="standardchartered.vd.png"/>
+  
+  <style>
+    * { box-sizing: border-box; }
+ 
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+      color: #050505;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: #fff;
+      padding: 0.5rem 2rem;
+      box-shadow: 0 2px 4px #469405;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img { height: 100px; }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: #cc0000; }
+
+    /* ---------- MENU BURGER ---------- */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 220px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        padding: 1rem;
+      }
+      nav.show { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease;
+    }
+
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .profile-header img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #469405;
+      box-shadow: 0 0 12px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .profile-header img:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    h2 {
+      color: #cc0000;
+      margin: 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .info-box {
+      background: #eae8e8;
+      padding: 1rem;
+      border-left: 4px solid #cc0000;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeUp 0.8s forwards;
+    }
+
+    .info-box label {
+      font-weight: bold;
+      color: #a40505;
+      display: block;
+      margin-bottom: 0.rem;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .btn-edit {
+      display: inline-block;
+      margin-top: 2rem;
+      background: #cc0000;
+      color: white;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-edit:hover {
+      background: #a00000;
+      transform: scale(1.05);
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: #469405;
+      color: white;
+      text-align: center;
+      padding: 6px;
+      margin-top: 6rem;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Entête -->
+  <header>
+    <div style="display: flex; align-items: center;">
+      <img src="Connexion - STANDARD CHARTERED BANK_files/standardchartered.png" alt="STANDARD CHARTERED BANK Logo">
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav>
+      <a href='/dashboard'>📊 Tableau de bord</a>
+      <a href='/transfert'>💸 Transfert</a>
+      <a href='/historique'>📜 Historique</a>
+      <a href='/profil'>👤 Profil</a>
+      <a href='/logout' style='color: red;'>🔓 Déconnexion</a>
+    </nav>
+  </header>
+
+  <!-- Section Profil -->
+  <div class="container">
+    <div class="profile-header">
+      <img src="https://via.placeholder.com/130" alt="Photo de profil" />
+      <div>
+        <h2>FDJ CORPORATION</h2>
+        <p><strong>Statut du compte :</strong> <span style="color: red;">Bloqué</span></p>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box" style="animation-delay:0.1s">
+        <label>Nom complet</label>
+        <p>FDJ CORPORATION</p>
+      </div>
+      <div class="info-box" style="animation-delay:0.2s">
+        <label>Nom de la banque</label>
+        <p>STANDARD CHARTERED</p>
+      </div>
+      <div class="info-box" style="animation-delay:0.3s">
+        <label>Email</label> 
+        <p>groupe-fdj@post.com</p>
+      </div>
+      <div class="info-box" style="animation-delay:0.4s">
+        <label>Téléphone</label>
+        <p>+33 7 73 82****</p>
+      </div>
+      <div class="info-box" style="animation-delay:0.5s">
+        <label>Motif du compte</label>
+        <p>GAIN LOTERIE</p>
+      </div>
+      <div class="info-box" style="animation-delay:0.6s">
+        <label>Frais de déblocage</label>
+        <p>35.000 €</p>
+      </div>
+    </div>
+
+    <button class="btn-edit">✏️ Modifier le profil</button>
+  </div>
+
+  <!-- Pied de page -->
+  <div class="footer">
+    &copy; 2025 STANDARD CHARTERED. Tous droits réservés.
+  </div>
+
+  <!-- Script -->
+  <script>
+    function toggleMenu() {
+      document.querySelector("nav").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transfert - BNP Paribas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('img/transfert-bg.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: #fff;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img { height: 70px; }
+
+    nav { display: flex; gap: 20px; }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: #cc0000; }
+
+    /* ---------- MENU BURGER ---------- */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 220px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        padding: 1rem;
+      }
+      nav.show { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .container {
+      max-width: 650px;
+      margin: 4rem auto;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    h2 {
+      text-align: center;
+      color: #070707;
+      margin-bottom: 1.5rem;
+      font-size: 2rem;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+    }
+
+    label {
+      display: block;
+      margin-top: 1.2rem;
+      font-weight: 600;
+      color: #070707;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.9rem;
+      margin-top: 0.4rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #5a5757;
+      outline: none;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      background-color: rgba(248, 243, 243, 0.863);
+      transform: scale(1.02);
+    }
+
+    textarea::placeholder, input::placeholder { color: #998f8fa9; }
+
+    button {
+      margin-top: 2rem;
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(135deg, #ff4d4d, #cc0000);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.4s, transform 0.2s, box-shadow 0.3s;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #76ec07, #438d06);
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .footer {
+      background: #000;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 4rem;
+      font-size: 0.9rem;
+    }
+
+    #blocageMessage {
+      display: none;
+      margin-top: 2rem;
+      background-color: rgba(255, 0, 0, 0.2);
+      color: #0a0a0a;
+      padding: 1rem;
+      border: 2px solid #ff4d4d;
+      border-radius: 12px;
+      font-weight: bold;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Entête -->
+  <header>
+    <div style="display: flex; align-items: center;">
+      <img src="img/logo.png" alt="BNP Paribas Logo">
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav>
+      <a href='/dashboard'>📊 Tableau de bord</a>
+      <a href='/transfert'>💸 Transfert</a>
+      <a href='/historique'>📜 Historique</a>
+      <a href='/profil'>👤 Profil</a>
+      <a href='/logout' style='color: red;'>🔓 Déconnexion</a>
+    </nav>
+  </header>
+
+  <!-- Formulaire de transfert -->
+  <div class="container">
+    <h2>Transfert de fonds</h2>
+    <form>
+      <label>Numéro de compte</label>
+      <input id="compte" type="text" placeholder="Ex: FR76 3000 XXXX XXXX XXXX XXXX XXX" maxlength="27" required>
+
+      <label>Compte à débiter</label>
+        <option>Compte courant</option>
+      </select>
+
+      <label>Nom du bénéficiaire</label>
+      <input type="text" placeholder="Ex: Jean Paul" required>
+
+      <label>Montant (€)</label>
+      <input type="number" placeholder="Ex: 5 000" required>
+
+      <label>Motif du transfert</label>
+      <textarea rows="3" placeholder="Ex: Paiement facture, aide familiale..." required></textarea>
+
+      <button type="submit"><i class="fas fa-paper-plane"></i> Valider le transfert</button>
+    </form>
+
+    <div id="blocageMessage">
+      ⚠️ Compte bloqué : Déblocage requis de 15.000€ pour finaliser le transfert.
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <div class="footer">
+    &copy; 2025 BNP Paribas. Tous droits réservés.
+  </div>
+
+  <!-- Script -->
+  <script>
+    function toggleMenu() {
+      document.querySelector("nav").classList.toggle("show");
+    }
+
+    const form = document.querySelector("form");
+    const message = document.getElementById("blocageMessage");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      message.style.display = "block";
+      message.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // --------- Masque automatique pour le champ Numéro de compte ---------
+    const compteInput = document.getElementById("compte");
+
+    compteInput.addEventListener("input", function(e) {
+      let value = e.target.value.replace(/\s+/g, '').replace(/[^A-Za-z0-9]/gi, '');
+      let formatted = "";
+
+      // Préfixe automatique FR76
+      if (!value.startsWith("FR76")) {
+        value = "FR76" + value.replace(/^FR76/, "");
+      }
+
+      // Découpe tous les 4 caractères après FR76
+      for (let i = 0; i < value.length; i++) {
+        if (i === 4 || (i > 4 && (i - 4) % 4 === 0)) {
+          formatted += " ";
+        }
+        formatted += value[i];
+      }
+
+      e.target.value = formatted.trim();
+    });
+  </script>
+</body>
+</html>

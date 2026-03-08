@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html manifest="manifest.appcache" lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bienvenue à STANDARD CHARTERED</title>
+  <link rel="shortcut icon" href="standardchartered.vd.png"/>
+  
+  <style>
+    * { box-sizing: border-box;
+    }
+
+    body {
+      font-family:"SC Prosper Sans", "Arial", sans-serif;
+      font-size: 16px;
+      background-image: linear-gradient(to right,#2c3a88, #aee87e);
+      margin: -4px;
+      background-size: cover;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      min-height: 100vh;
+      overflow-x: auto;
+    }
+
+    header {
+      background-image: linear-gradient(to right #2c3a88, #0061c8); 
+      text-align: center ;
+      margin-block: -10px;
+      text-align: center;
+      padding: 1rem 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      height: 0px;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 1.875rem;
+      color: #ffffff;
+      box-sizing: border-box;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: left;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .login-box {
+      background-color: rgb(255, 255, 255);
+      padding: 5px 40px 5px 40px;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 15px #0000009d;
+      width: 100%;
+      max-width: 450px;
+      text-overflow: ellipsis;
+      animation: fadeIn 1s ease;
+      backdrop-filter: blur(15px);
+      position: relative;
+    }
+
+    .login-box h2 {
+      margin-top: 2.0rem;
+      margin-bottom: 2.5rem;
+      text-align: center;
+      color: #000000;
+    }
+
+    .login-box label {
+      display: block;
+      margin-bottom: 10.8rem;
+      font-weight: 500;
+      color: #525355;
+    }
+
+    .login-box input {
+      width: 370px;
+      padding: 9px 20px 9px 20px;
+      margin-bottom: 1.9rem;
+      text-align: center;
+      border: 1px solid #dddddd;
+      border-radius: 6px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper i {
+      position: absolute;
+      right: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #525355;
+    }
+
+    .login-box button {
+      width: 370px;
+      padding: 0.9rem;
+      background: rgb(0, 112, 235);
+      border: 1px;
+      border-radius: 24px;
+      color: #ffffff;
+      font-weight: sans-bold;
+      font-size: 1.0rem;
+      cursor: pointer;
+      transition: background 0.4s, transform 0.1s;
+    }
+
+    .login-box button:hover {
+      background: #0656a8;
+      transform: scale(1.02);
+    }
+
+    .login-box a.forgot {
+      display: block;
+      text-align: right;
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+      font-size: 14px;
+      color: #0070eb;
+      text-decoration: none;
+    }
+
+    .login-box a.forgot:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: #f10000;
+      margin-bottom: 1rem;
+      text-align: center;
+      display: none;
+    }
+
+    footer {
+      background-color: linear-gradient(#2c3a88, #0061c8);
+      color: #101157;
+      text-align: center;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .login-box {
+        padding: 1.5rem;
+      }
+
+      .login-box h2 {
+        font-size: 0.5rem;
+      }
+    }
+
+    .animated-header {
+  background: linear-gradient(90deg, #1d479e, #ffffff, #1d479e);
+  color: #1d479e;
+  padding: 0rem 0rem;
+  box-shadow: 0 3px 15px #fdfcfc26;
+  animation: slideDown 1s ease-in-out;
+  border-bottom: 05px solid #1d479e;
+}
+
+.header-top {
+  display: flex;
+  align-items: left;
+  justify-content: center;
+  gap: 0srem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  height: 150px;
+  transition: transform 0.0 1s ease;
+
+}
+
+.bank-name {
+  font-size: 2rem;
+  align-items: center;
+  font-weight: 00;
+  margin: 10;
+}
+
+.bank-name {
+  font-family: 
+  font-size: 16px;
+  letter-spacing: 1px;
+  margin: 0rem 0 0 0;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.animated-header {
+  height: 06px;
+  width: 100%;
+  background: repeating-linear-gradient(45deg, #437c02ad, #f6f7fb 10px, #1d479e 20px);
+  margin-top: -5rem;
+  animation: stripeMove 1s linear infinite;
+  border-radius: 10px;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes stripeMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 100px 0; }
+}
+
+  </style>
+</head>
+<body> 
+
+  <header class="css-ezzop2">
+    <img src="standardchartered.png" alt="Logo STANDARD CHARTERED" class="logo">
+    <div h2 class="bank-name">Bienvenue à Straight2Bank</div>
+  
+</header>
+
+  <main>
+    <div class="login-box">
+      <h2 class="css-n19rza">Connectez-vous à votre compte</h2>
+      <div class="error" id="errorMessage">Identifiant ou mot de passe incorrect</div>
+      <form onsubmit="login(event)">
+        <div class="identifiant">Numéro de contrat *</div>
+<input
+  type="tel"
+  id="identifiant"
+  name="identifiant"
+  placeholder="Saisissez votre identifiant à 11 chiffres"
+  tabindex="0"
+  inputmode="numeric"
+  pattern="\d{11}"
+  minlength="11"
+  maxlength="11"
+  required
+/>
+
+
+        <div class="password" >Mot de passe *</div>
+        <div class="password-wrapper">
+          <input type="password" 
+          id="password" placeholder="Saisissez votre mot de passe" required />
+          <i class="fas fa-eye" 
+          id="togglePassword"></i>
+        </div>
+
+        <button type="submit">Continuer</button>
+      </form>
+      <a href="#" class="forgot">Besoin d'aide pour vous connecter?</a>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2025 STANDARD CHARTERED. Tous droits réservés.
+  </footer>
+
+  <script>
+function login(e) {
+  e.preventDefault();
+  const id = document.getElementById('identifiant').value.trim();
+  const pass = document.getElementById('password').value;
+  const error = document.getElementById('errorMessage');
+
+  if (!/^\d{11}$/.test(id)) {
+    error.textContent = "L’identifiant doit contenir exactement 11 chiffres.";
+    error.style.display = "block";
+    return;
+  }
+
+  // Démo uniquement — remplace ces valeurs par ta logique réelle
+  if (id === "00707725483" && pass === "Ocho0996...") {
+    localStorage.setItem("isLoggedIn", "true");
+    window.location.href = "dashboard.html";
+  } else {
+    error.textContent = "Identifiant ou mot de passe incorrect";
+    error.style.display = "block";
+  }
+}
+</script>
+
+</body>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historique des transactions - BNP Paribas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: url('img/background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 1rem 2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img { height: 70px; }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: #cc0000; }
+
+    /* ---------- MENU BURGER ---------- */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 220px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        padding: 1rem;
+      }
+      nav.show { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .container {
+      max-width: 1100px;
+      margin: 3rem auto;
+      background: rgba(255, 255, 255, 0.97);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      color: #cc0000;
+      margin-bottom: 2rem;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    /* ---------- TRANSACTIONS ---------- */
+    .transactions {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .transaction-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s forwards;
+    }
+
+    .transaction-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .transaction-card h4 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .transaction-card p {
+      margin: 0.3rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* Styles crédit/débit */
+    .debit h4 { color: #d32f2f; }
+    .debit { border-left: 5px solid #d32f2f; }
+    .debit p:last-child { color: #d32f2f; font-weight: bold; }
+
+    .credit h4 { color: #2e7d32; }
+    .credit { border-left: 5px solid #2e7d32; }
+    .credit p:last-child { color: #2e7d32; font-weight: bold; }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: #000;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto;
+      font-size: 0.95rem;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- En-tête -->
+  <header>
+    <div style="display: flex; align-items: center;">
+      <img src="img/logo.png" alt="Logo BNP Paribas">
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav>
+      <a href='/dashboard'>📊 Tableau de bord</a>
+      <a href='/transfert'>💸 Transfert</a>
+      <a href='/historique'>📜 Historique</a>
+      <a href='/profil'>👤 Profil</a>
+      <a href='/logout' style='color: red;'>🔓 Déconnexion</a>
+    </nav>
+  </header>
+
+  <!-- Section des transactions -->
+  <div class="container">
+    <h2>Historique des Transactions</h2>
+    <div class="transactions">
+      <div class="transaction-card debit" style="animation-delay:0.1s">
+        <h4>Retrait - 19/08/2009</h4>
+        <p>Description : Retrait au guichet</p>
+        <p>Montant : -8 000 €</p>
+      </div>
+
+      <div class="transaction-card debit" style="animation-delay:0.2s">
+        <h4>Virement - 26/08/2005</h4>
+        <p>Description : Virement sortant vers COMPTE XX1234</p>
+        <p>Montant : -110 000 €</p>
+      </div>
+
+      <div class="transaction-card debit" style="animation-delay:0.3s">
+        <h4>Retrait - 11/09/2010</h4>
+        <p>Description : Retrait distributeur</p>
+        <p>Montant : -5 000 €</p>
+      </div>
+
+      <div class="transaction-card credit" style="animation-delay:0.4s">
+        <h4>Virement reçu - 20/01/2025</h4>
+        <p>Description : Héritage - Notaire D</p>
+        <p>Montant : +353 000 €</p>
+      </div>
+
+      <div class="transaction-card credit" style="animation-delay:0.5s">
+        <h4>Virement reçu - 11/06/2025</h4>
+        <p>Description : Fonds succession</p>
+        <p>Montant : +560 000 €</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pied de page -->
+  <div class="footer">
+    &copy; 2025 BNP Paribas. Tous droits réservés.
+  </div>
+
+  <!-- Script -->
+  <script>
+    function toggleMenu() {
+      document.querySelector("nav").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>

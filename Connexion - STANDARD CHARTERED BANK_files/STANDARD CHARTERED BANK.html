@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tableau de bord - STANDARD CHARTERED</title>
+  <link rel="shortcut icon" href="standardchartered.vd.png"/>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0; align-self: start;
+      background-image: url("login-bg.jpg");
+      color: #333;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 2rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img { height: 100px; margin-right: 1rem; }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: #cc0000; }
+
+    /* ---------- MENU BURGER ---------- */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: white;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 220px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        padding: 1rem;
+      }
+      nav.show { display: flex; }
+      .menu-toggle { display: block; }
+    }
+
+    /* ---------- ALERT ---------- */
+    .alert {
+      background-color: #459405a7;
+      color: #cc0000;
+      font-weight: normal;
+      padding: 0.4rem;
+      text-align: center;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    /* ---------- ALERT ---------- */
+    .message {
+      display: block;
+      animation: scroll 10s linear infinite;
+    }
+    @keyframes scroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    /* ---------- ACCOUNT BOX ---------- */
+    .account-box {
+      background: linear-gradient(135deg, #ffffff, #f8f8f8);
+      padding: 2rem;
+      border-radius: 16px;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: 0.3s ease;
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .account-box:hover { transform: translateY(-5px); }
+
+    .account-box h2 {
+      margin-top: 0;
+      color: #cc0000;
+      font-size: 1.7rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .account-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s forwards;
+    }
+
+    .info-card i {
+      font-size: 1.4rem;
+      color: #cc0000;
+    }
+
+    .info-card strong { display: block; color: #444; }
+    .info-card span { color: #666; }
+
+    .info-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    /* ---------- TRANSACTIONS ---------- */
+    .transactions {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .transaction-card {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border-left: 5px solid #ccc;
+      border-radius: 10px;
+      padding: 1rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+      transition: 0.2s ease-in-out;
+      animation: fadeUp 0.6s forwards;
+    }
+
+    .transaction-card:hover { transform: scale(1.02); }
+
+    .transaction-card .icon {
+      font-size: 2rem;
+      margin-right: 1rem;
+    }
+
+    .transaction-card .details {
+      flex-grow: 1;
+    }
+
+    .transaction-card .details span {
+      display: block;
+      font-size: 1.1rem;
+      margin: 0.3rem 0;
+    }
+
+    .statut {
+      font-size: 0.85rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .statut.effectue { background-color: #e6f4ea; color: #2e7d32; }
+    .statut.recu { background-color: #e3f2fd; color: #1565c0; }
+
+    .transaction-card.retrait { border-left-color: #f44336; }
+    .transaction-card.virement { border-left-color: #ff9800; }
+    .transaction-card.recu { border-left-color: #2196f3; }
+
+    /* ---------- BANK CARDS ---------- */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    .card {
+      flex: 1 1 250px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 1rem;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeUp 1s forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: #469405;
+      color: white;
+      text-align: center;
+      padding: 6px;
+      margin-top: 6rem;
+    }
+  </style>
+  <script>
+    function toggleMenu() {
+      document.querySelector("nav").classList.toggle("show");
+    }
+  </script>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div style="display: flex; align-items: center;">
+      <img src="standardchartered.png" alt="STANDARD CHARTERED Logo">
+    </div>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    <nav>
+      <a href='/dashboard'>📊 Tableau de bord</a>
+      <a href='/transfert'>💸 Transfert</a>
+      <a href='/historique'>📜 Historique</a>
+      <a href='/profil'>👤 Profil</a>
+      <a href='/logout' style='color: red;'>🔓 Déconnexion</a>
+    </nav>
+  </header>
+
+  <!-- ALERT -->
+  <div class="alert">
+    <div class="message">⚠️ COMPTE BLOQUÉ - FRAIS DE DÉBLOCAGE : 35.000€ REQUIS POUR ACCÉDER AUX FONDS DE 819.268,00€.</div>
+  </div>  
+
+  <!-- CONTAINER -->
+  <div class="container">
+
+    <!-- INFORMATIONS -->
+    <div class="account-box">
+      <h2>Informations du compte</h2>
+      <div class="account-info">
+        <div class="info-card" style="animation-delay:0.1s"><i>👤</i><div><strong>Titulaire</strong><span>FDJ CORPORATION</span></div></div>
+        <div class="info-card" style="animation-delay:0.2s"><i>🏦</i><div><strong>Banque</strong><span>STANDARD CHARTERED</span></div></div>
+        <div class="info-card" style="animation-delay:0.3s"><i>⚠️</i><div><strong>Statut</strong><span style="color:red;">Bloqué</span></div></div>
+        <div class="info-card" style="animation-delay:0.4s"><i>💰</i><div><strong>Solde</strong><span>819.268,00€</span></div></div>
+        <div class="info-card" style="animation-delay:0.5s"><i>📄</i><div><strong>Motif</strong><span>Gain Loterie</span></div></div>
+        <div class="info-card" style="animation-delay:0.6s"><i>💳</i><div><strong>Frais</strong><span>35.000€</span></div></div>
+      </div>
+    </div>
+
+    <!-- HISTORIQUE -->
+    <div class="account-box">
+      <h2>Historique des transactions</h2>
+      <div class="transactions">
+        <div class="transaction-card retrait" style="animation-delay:0.2s">
+          <div class="icon">💸</div>
+          <div class="details">
+            <strong>Retrait</strong>
+            <span>-8.000€</span>
+            <small class="statut effectue">Effectué</small>
+          </div>
+        </div>
+        <div class="transaction-card virement" style="animation-delay:0.3s">
+          <div class="icon">📤</div>
+          <div class="details">
+            <strong>Virement envoyé</strong>
+            <span>-110.000€</span>
+            <small class="statut effectue">Effectué</small>
+          </div>
+        </div>
+        <div class="transaction-card retrait" style="animation-delay:0.4s">
+          <div class="icon">💸</div>
+          <div class="details">
+            <strong>Retrait</strong>
+            <span>-5.000€</span>
+            <small class="statut effectue">Effectué</small>
+          </div>
+        </div>
+        <div class="transaction-card recu" style="animation-delay:0.5s">
+          <div class="icon">📥</div>
+          <div class="details">
+            <strong>Virement reçu</strong>
+            <span>+353.000€</span>
+            <small class="statut recu">Reçu</small>
+          </div>
+        </div>
+        <div class="transaction-card recu" style="animation-delay:0.6s">
+          <div class="icon">📥</div>
+          <div class="details">
+            <strong>Virement reçu</strong>
+            <span>+560.000€</span>
+            <small class="statut recu">Reçu</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARTES BANCAIRES -->
+    <div class="account-box">
+      <h2>Mes cartes bancaires</h2>
+      <div class="card-container">
+        <div class="card" style="animation-delay:0.2s">
+          <img src="img/carte1.png" alt="Carte Visa Classic" />
+          <p><strong>Visa Classic</strong></p>
+        </div>
+        <div class="card" style="animation-delay:0.3s">
+          <img src="img/carte2.png" alt="Carte Gold Mastercard" />
+          <p><strong>Gold Mastercard</strong></p>
+        </div>
+        <div class="card" style="animation-delay:0.4s">
+          <img src="img/carte3.png" alt="Carte Platinum" />
+          <p><strong>Platinum</strong></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    &copy; 2025 STANDARD CHARTERED. Tous droits réservés.
+  </div>
+
+</body>
+</html>
